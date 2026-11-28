@@ -406,3 +406,10 @@ html.inapp-x #stage { height: calc(100dvh - var(--inapp-bot, 0px)); max-height: 
   html.inapp-x #gameover .menu-actions { flex-direction: row; justify-content: center; gap: 12px; }
   html.inapp-x #gameover #tmApp { margin-top: 10px; }
 }
+
+/* 2026-11-28 背の低い画面（X のアプリの中）で広告を出す時だけ横丁が html に tm-adlift を付ける。ゲームの枠が 320px の広告より狭いので、パネルを横に広げて枠の外へはみ出させ、縦も詰める */
+.tm-adlift #stage{overflow:visible}
+.tm-adlift #gameover .panel{width:min(352px,calc(100vw - 12px));max-width:none;padding:12px 14px}
+.tm-adlift #gameover .panel h2{margin-bottom:6px}
+.tm-adlift #gameover .ranks-title{margin:8px 0 4px}
+.tm-adlift #gameover .ranks{margin-bottom:4px}
