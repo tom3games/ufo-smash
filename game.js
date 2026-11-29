@@ -101,6 +101,7 @@
     setText("resumeBtn", T.close);
     setText("fsBtn", T.fullscreen);
     setText("homeBtn", T.home);
+    toHomeBtn.setAttribute("aria-label", T.home === "HOME" ? "Title" : "タイトルへ");
     const mb = document.getElementById("menuBtn");
     if (mb) { mb.setAttribute("aria-label", T.menu); mb.setAttribute("title", T.menu); }
   }
