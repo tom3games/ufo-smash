@@ -418,3 +418,8 @@ html.inapp-x #stage { height: calc(100dvh - var(--inapp-bot, 0px)); max-height: 
 #gameover .homeIcon{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:44px;height:44px;min-height:0;padding:0;margin:0;display:grid;place-items:center;z-index:12}
 #gameover .homeIcon svg{width:24px;height:24px}
 #gameover .menu-actions{margin-top:12px}
+
+.startRow{display:flex;gap:10px;align-items:center;justify-content:center}
+#qHow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#qHow svg{width:24px;height:24px}
+@media (max-height:720px) and (orientation:portrait){#stage{overflow:visible}#home .home-inner{width:min(352px,calc(100vw - 12px));max-width:none}}

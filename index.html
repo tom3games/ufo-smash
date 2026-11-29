@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=28" />
 </head>
 <body>
   <div class="crt">
@@ -54,7 +54,7 @@
             <h1>UFO SMASH!</h1>
             <p class="ranks-title">BEST 3</p>
             <ol id="homeRanks" class="ranks"></ol>
-            <button id="startBtn">START</button>
+            <div class="startRow"><button id="startBtn">START</button><button id="qHow" aria-label="あそびかた / How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
           </div>
         </div>
 
@@ -122,5 +122,6 @@
   <script src="game.js?v=23"></script>
   <script src="support.js?v=4" data-again="retryBtn" data-lang="html" data-ja="宇宙食" data-en="some space food"></script>
   <script src="app.js?v=1" data-url="https://apps.apple.com/jp/app/id6787860296" data-again="retryBtn" data-lang="html"></script>
+<script>(function(){var q=document.getElementById("qHow"),m=document.getElementById("menuBtn");if(!q||!m)return;q.addEventListener("click",function(){m.click()})})()</script>
 </body>
 </html>
