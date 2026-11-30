@@ -423,3 +423,7 @@ html.inapp-x #stage { height: calc(100dvh - var(--inapp-bot, 0px)); max-height: 
 #qHow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 #qHow svg{width:24px;height:24px}
 @media (max-height:720px) and (orientation:portrait){#stage{overflow:visible}#home .home-inner{width:min(352px,calc(100vw - 12px));max-width:none;flex:none;padding:16px 18px}#home h1{font-size:1.5rem}#home .ranks-title{margin:10px 0 6px}}
+
+#gameover .startRow{align-items:stretch}
+#gameover .xSq{flex:none;width:52px;display:grid;place-items:center;background:#000;color:#fff;border-radius:10px;border:2px solid rgba(255,255,255,.35);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gameover .xSq svg{width:44%;height:44%;fill:currentColor}

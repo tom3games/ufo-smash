@@ -35,7 +35,6 @@
   const resumeBtn = document.getElementById("resumeBtn");
   const fsBtn = document.getElementById("fsBtn");
   const homeBtn = document.getElementById("homeBtn");
-  const toHomeBtn = document.getElementById("toHomeBtn");
   const bgm = document.getElementById("bgm");
   const bgmBtn = document.getElementById("bgmBtn");
   const shareBtn = document.getElementById("shareBtn");
@@ -101,7 +100,7 @@
     setText("resumeBtn", T.close);
     setText("fsBtn", T.fullscreen);
     setText("homeBtn", T.home);
-    toHomeBtn.setAttribute("aria-label", T.home === "HOME" ? "Title" : "タイトルへ");
+    if (shareBtn) shareBtn.setAttribute("aria-label", T.home === "HOME" ? "Post on X" : "Xでポスト");
     const mb = document.getElementById("menuBtn");
     if (mb) { mb.setAttribute("aria-label", T.menu); mb.setAttribute("title", T.menu); }
   }
@@ -1175,6 +1174,7 @@
     renderRanks(goRanksEl, score);
     if (newBestEl) newBestEl.classList.toggle("hidden", !isNewBest);
     menuBtn.classList.add("hidden");
+    shareScore();
     gameoverScreen.classList.remove("hidden");
     if (window.TM) TM.end(score, false);
   }
@@ -1182,30 +1182,14 @@
   // スコア共有(URLを含めてSNSでフィーチャーグラフィックのOGカードが出るように)
   const SHARE_URL = "https://tom3games.com/play/ufo-smash/";
   function shareScore() {
-    const text = T.shareText(score);
-    if (navigator.share) {
-      navigator.share({ title: T.shareTitle, text, url: SHARE_URL }).catch(() => {});
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text + "\n" + SHARE_URL).then(() => {
-        if (!shareBtn) return;
-        const o = shareBtn.textContent;
-        shareBtn.textContent = "COPIED!";
-        setTimeout(() => { shareBtn.textContent = o; }, 1400);
-      }).catch(() => fallbackShare(text + "\n" + SHARE_URL));
-    } else {
-      fallbackShare(text + "\n" + SHARE_URL);
-    }
-  }
-  function fallbackShare(text) {
-    try { window.prompt(T.sharePrompt, text); } catch (e) {}
+    if (shareBtn) shareBtn.href = "https://x.com/intent/post?text=" + encodeURIComponent(T.shareText(score)) + "&url=" + encodeURIComponent(SHARE_URL);
   }
 
   startBtn.addEventListener("click", startGame);
   retryBtn.addEventListener("click", startGame);
-  if (shareBtn) shareBtn.addEventListener("click", shareScore);
+  if (shareBtn) shareBtn.addEventListener("click", () => { if (window.TM) TM.share("x"); });
   resumeBtn.addEventListener("click", closeMenu);
   homeBtn.addEventListener("click", goHome);
-  toHomeBtn.addEventListener("click", goHome);
   fsBtn.addEventListener("click", toggleFullscreen);
   menuBtn.addEventListener("click", () => (menuOpen ? closeMenu() : openMenu()));
   if (bgmBtn) bgmBtn.addEventListener("click", toggleBgm);
