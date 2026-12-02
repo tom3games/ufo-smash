@@ -46,15 +46,16 @@
   // ============================================================
   // 多言語対応(ストア/端末の言語に合わせて日本語/英語を切替)
   // ============================================================
-  const LANG =
-    ((navigator.languages && navigator.languages[0]) ||
-      navigator.language ||
-      navigator.userLanguage ||
-      "en")
-      .toLowerCase()
-      .indexOf("ja") === 0
-      ? "ja"
-      : "en";
+  const devLang = () => {
+    const l = ((navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || "en").toLowerCase().slice(0, 2);
+    return l === "ja" ? "ja" : l === "ko" ? "ko" : "en";
+  };
+  let LANG = devLang();
+  try {
+    const q = new URLSearchParams(location.search).get("lang"), sv = localStorage.getItem("ufo_lang");
+    LANG = q || sv || LANG;
+  } catch (e) {}
+  if (LANG !== "ja" && LANG !== "en" && LANG !== "ko") LANG = "ja";
   const STR = {
     ja: {
       title: "UFOスマッシュ！",
@@ -71,6 +72,8 @@
       shareText: (s) => "UFOスマッシュ！でスコア " + s + "点を出した！🛸",
       shareTitle: "UFOスマッシュ！",
       sharePrompt: "コピーしてシェアしてね",
+      shareAria: "Xでポスト",
+      qHow: "あそびかた / How to play",
     },
     en: {
       title: "UFO SMASH!",
@@ -87,10 +90,31 @@
       shareText: (s) => "I scored " + s + " in UFO SMASH! 🛸",
       shareTitle: "UFO SMASH!",
       sharePrompt: "Copy and share!",
+      shareAria: "Post on X",
+      qHow: "あそびかた / How to play",
+    },
+    ko: {
+      title: "UFO 스매시!",
+      howtoTitle: "게임 방법",
+      howto: [
+        "구슬을 <b>당겼다 놓으면</b> 발사(관통).",
+        "<b>UFO</b>를 격추해서 <b>사람들</b>을 지켜라.",
+        "전원이 당하면 <b>게임 오버</b>.",
+      ],
+      close: "닫기",
+      fullscreen: "전체 화면",
+      home: "홈으로",
+      menu: "메뉴",
+      shareText: (s) => "UFO 스매시!에서 " + s + "점을 냈다! 🛸",
+      shareTitle: "UFO 스매시!",
+      sharePrompt: "복사해서 공유해 줘",
+      shareAria: "X에 올리기",
+      qHow: "게임 방법",
     },
   };
-  const T = STR[LANG];
+  let T = STR[LANG];
   function localizeUI() {
+    T = STR[LANG];
     document.documentElement.lang = LANG;
     document.title = T.title;
     const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -100,7 +124,10 @@
     setText("resumeBtn", T.close);
     setText("fsBtn", T.fullscreen);
     setText("homeBtn", T.home);
-    if (shareBtn) shareBtn.setAttribute("aria-label", T.home === "HOME" ? "Post on X" : "Xでポスト");
+    if (shareBtn) shareBtn.setAttribute("aria-label", T.shareAria);
+    const qh = document.getElementById("qHow");
+    if (qh) qh.setAttribute("aria-label", T.qHow);
+    if (langMenu) langMenu.refresh();
     const mb = document.getElementById("menuBtn");
     if (mb) { mb.setAttribute("aria-label", T.menu); mb.setAttribute("title", T.menu); }
   }
@@ -1214,6 +1241,8 @@
   // visibilitychange が来ないケース(アプリ終了など)の保険
   window.addEventListener("pagehide", () => { if (bgm) bgm.pause(); });
 
+  const langBtn = document.getElementById("langBtn");
+  const langMenu = langBtn && window.LangMenu ? LangMenu(langBtn, { langs: ["ja", "en", "ko"], get: () => LANG, set: (l) => { LANG = l; try { localStorage.setItem("ufo_lang", l); } catch (e) {} localizeUI(); shareScore(); } }) : null;
   localizeUI();
   updateBgmBtn();
   renderRanks(homeRanksEl);
@@ -1221,5 +1250,6 @@
   resize();
   requestAnimationFrame(loop);
   window.__jsUp = true;
+  window.__ufoDbg = { setScore(n) { score = n; }, end() { endGame(); } }; // 検証用
   window.__ufoReady = true;
 })();
